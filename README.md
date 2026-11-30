@@ -19,15 +19,18 @@ from `/input/<id>/cube.txt` (or `$MAKEFUN_INPUT_DIR`) and writes `/output/<id>/s
   split first), and does the same on the inverse cube, keeping the shortest solution found.
 - All search is bounded by fixed node counts, never by the clock, and nothing random or
   environmental is read: two executions on the same set write byte-identical answers.
-  Per cube the solver spends at most ~40M search nodes (greedy ≤ 1.5M per view, each
-  improvement try ≤ 12M), which keeps a 10-cube set far inside the 60 s wall.
+  Per cube the solver spends at most ~60M search nodes (greedy ≤ 1.5M per view, each
+  improvement try ≤ 18M), which keeps a 10-cube set inside the 60 s wall with a wide
+  margin.
 
 ## Notes
 
 - The scrambles are 16–18 moves, so par is 14–16 and every move saved is worth points
   (200 + 800·min(1, par/moves)² per cube). On the kit's practice set this entry scores
-  681,949 of 1,000,000 against the house two-phase baseline's 564,967 (solutions of 16–21
-  moves, baseline 21–22), in about 17 s of the 60 s wall on the build machine; over 300
-  freshly drawn sets' worth of cubes from the kit's own generator it solves 300/300 with a
-  mean score of ≈ 706k and a worst set time of ≈ 24 s.
+  686,184 of 1,000,000 against the house two-phase baseline's 564,967 (solutions of 16–21
+  moves, baseline 21–22), in about 24 s of the 60 s wall on the build machine; over 30
+  freshly drawn cubes (3 sets) from the kit's own generator it solves 30/30 with a mean
+  score of ≈ 708k and a worst set time of ≈ 26 s. The node budget was raised from
+  40M/12M to 60M/18M after that multi-draw testing (mean +12.7k over the earlier budget,
+  no set worse), keeping a >2x margin to the wall.
 - No dependencies; Node 22 built-ins only. MIT licensed.

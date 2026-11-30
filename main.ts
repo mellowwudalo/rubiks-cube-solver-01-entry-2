@@ -600,9 +600,9 @@ function splitOf(viewCube: Cubie, moves: number[]): number {
 // Node allowances per cube. The whole set shares one 60 s wall for 10 cubes on one CPU; the
 // total below is sized so the set finishes in a fraction of it (measured in the build notes),
 // and every cap is in nodes, never time, so the answers are reproducible run over run.
-const TOTAL_NODES_PER_CUBE = 40_000_000;
+const TOTAL_NODES_PER_CUBE = 60_000_000;
 const GREEDY_NODES_PER_VIEW = 1_500_000;
-const TARGET_NODES_PER_TRY = 12_000_000;
+const TARGET_NODES_PER_TRY = 18_000_000;
 
 function solveCube(cube: Cubie): number[] {
   if (isSolved(cube)) return [];
